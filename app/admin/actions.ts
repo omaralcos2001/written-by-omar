@@ -232,3 +232,25 @@ export async function setPhoto(path: string | null) {
   if (old?.photo_path) await db.storage.from("images").remove([old.photo_path]);
   refreshSite();
 }
+
+// ---------- Comments ----------
+export async function deleteComment(id: string) {
+  const { db } = await requireAdmin();
+  const { error } = await db.from("comments").delete().eq("id", id);
+  if (error) throw new Error(SAVE_FAILED);
+  revalidatePath("/admin/comments");
+}
+
+export async function blockReader(commentId: string) {
+  const { db } = await requireAdmin();
+  const { error } = await db.rpc("block_reader", { comment: commentId });
+  if (error) throw new Error(SAVE_FAILED);
+  revalidatePath("/admin/comments");
+}
+
+export async function openComments(open: boolean) {
+  const { db } = await requireAdmin();
+  const { error } = await db.from("settings").update({ comments_open: open }).eq("id", 1);
+  if (error) throw new Error(SAVE_FAILED);
+  revalidatePath("/admin/comments");
+}

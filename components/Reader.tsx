@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Book, Chapter } from "@/lib/types";
 import { chapterName, chapterPath, readingTime } from "@/lib/format";
+import { Comments } from "./Comments";
 import { ReaderSettings } from "./ReaderSettings";
 
 type Props = {
@@ -62,6 +63,7 @@ export function Reader({ book, chapter, html, preview }: Props) {
             </p>
           </nav>
         )}
+        {!preview && <Comments key={chapter.id} chapterId={chapter.id} />}
       </main>
     </div>
   );

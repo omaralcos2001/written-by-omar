@@ -22,13 +22,14 @@ Do the steps in this order. You need free accounts on GitHub, Supabase and Verce
    database password: keep it somewhere safe. The site itself never needs it.
 2. Open **SQL Editor**, paste all of `supabase/schema.sql`, and run it. This creates the tables,
    the access rules and the image storage.
-3. Open **Authentication > Users > Add user > Create new user**. Enter your email and a long,
+3. In a new query, paste all of `supabase/comments.sql` and run it. This adds readers' comments.
+4. Open **Authentication > Users > Add user > Create new user**. Enter your email and a long,
    unique password, and tick **Auto Confirm User**.
-4. Back in **SQL Editor**, paste `supabase/make-admin.sql`, replace `you@example.com` with your
+5. Back in **SQL Editor**, paste `supabase/make-admin.sql`, replace `you@example.com` with your
    email, and run it. It should answer "Administrator added".
-5. In the **Authentication** settings, turn off **Allow new users to sign up**. (The site stays
+6. In the **Authentication** settings, turn off **Allow new users to sign up**. (The site stays
    safe either way: only accounts in the `admins` table can change or see private work.)
-6. Copy the **Project URL** and the **publishable key**. Both are in the project's **Connect**
+7. Copy the **Project URL** and the **publishable key**. Both are in the project's **Connect**
    dialog, and keys are also under **Settings > API Keys**.
    Do not use the secret or `service_role` key. This project never needs it.
 
@@ -93,6 +94,17 @@ Admin:
 - [ ] A new draft book gives "This page isn't here" in the private window
 - [ ] After you publish the book and a chapter, both open there
 - [ ] "Forgot your password?" sends an email whose link lets you set a new one
+
+## Comments
+
+Readers can comment on any published chapter without an account. The first time they do, they are
+given a flower name that no other reader has, such as Magnolia. Comments appear straight away.
+
+- The name belongs to that browser. On another device, or after clearing site data, the same person
+  gets a new flower.
+- In **/admin > Comments** you can delete a comment, block a reader, or close comments everywhere.
+- To slow spam, the database limits how fast one internet address can post. It keeps a scrambled
+  copy of the address for about a day, never the address itself.
 
 ## Good to know
 

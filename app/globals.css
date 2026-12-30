@@ -173,12 +173,34 @@ input[type="radio"] { width: auto; min-height: 0; }
 .page-end { font-family: var(--serif); font-size: 1.45rem; font-style: italic; }
 .page-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-top: 1.5rem; }
 
+.comments { margin-top: 4.5rem; padding-top: 2.25rem; border-top: 1px solid var(--rule); }
+.comments h2 { font-size: 1.9rem; }
+.comments form { display: grid; gap: 0.6rem; justify-items: start; margin-top: 1.25rem; }
+.comments label { font-weight: 600; }
+.comments textarea { background: var(--bg); color: var(--fg); border-color: var(--dim); font-family: var(--serif); font-size: 1.125rem; line-height: 1.5; resize: vertical; }
+.comments button { min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 2px solid currentColor; border-radius: 3px; background: none; font-weight: 600; }
+.comments button:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+.comments button:disabled { opacity: 0.5; cursor: default; }
+.comments-quiet { color: var(--dim); }
+.comments > .comments-quiet { margin-top: 1rem; }
+.comments-notice, .comments-error { font-weight: 600; }
+.comments-notice:not(:empty), .comments-error { margin-top: 1rem; }
+.comments-error { color: var(--red); }
+[data-page="night"] .comments-error { color: #ff9d94; }
+.comments ul { margin-block: 1.75rem; }
+.comments li { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+.comment-by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; }
+.comment-by strong { font-family: var(--serif); font-size: 1.15rem; }
+.comment-by time { color: var(--dim); }
+.comments .comment-by button { min-height: 0; margin-left: auto; padding: 0.35rem 0.2rem; border: 0; font-weight: 400; text-decoration: underline; }
+.comment-body { margin-top: 0.35rem; font-family: var(--serif); font-size: 1.125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 /* ---------- Admin ---------- */
 .login { min-height: 100vh; display: grid; align-content: center; justify-items: start; gap: 2.5rem; max-width: 26rem; margin-inline: auto; padding: 2rem 1.25rem; }
 .login .form { width: 100%; }
 .login h1 { font-size: 2.2rem; }
 .admin-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding: 0.6rem var(--gutter); background: var(--ink); color: #fff; }
-.admin-bar nav, .admin-bar > div { display: flex; align-items: center; gap: 1.4rem; }
+.admin-bar nav, .admin-bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; }
 .admin-bar a { padding-block: 0.5rem; }
 .admin-bar .link { color: inherit; }
 .admin-bar :focus-visible { outline-color: var(--yellow); box-shadow: none; }
@@ -226,6 +248,8 @@ legend { font-weight: 600; padding: 0; margin-bottom: 0.5rem; }
 .admin-chapters a:hover { text-decoration: underline; }
 .icon { width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); border-radius: 3px; background: var(--white); }
 .icon:disabled { opacity: 0.3; cursor: default; }
+.admin-comments { margin-top: 2rem; }
+.admin-comments li { padding-block: 1.1rem; border-top: 1px solid var(--line); }
 .picker { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
 .picker > img { width: 9rem; border-radius: 3px; }
 .picker > div { flex: 1 1 16rem; display: grid; gap: 0.9rem; }
