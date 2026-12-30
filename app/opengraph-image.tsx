@@ -12,9 +12,9 @@ const spines = [
 export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#1B2A9B", color: "#fff", padding: "64px 72px 72px" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0F4C4A", color: "#EFC56A", padding: "64px 72px 72px" }}>
         <div style={{ fontSize: 104, letterSpacing: -4 }}>Written by Omar</div>
-        <div style={{ display: "flex", alignItems: "flex-end", gap: 6, borderBottom: "12px solid #fff" }}>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 6, borderBottom: "12px solid #EFC56A" }}>
           {spines.map(([w, h, c]) => (
             <div key={c} style={{ width: w, height: h, background: c }} />
           ))}

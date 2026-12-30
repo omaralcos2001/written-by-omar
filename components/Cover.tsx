@@ -19,7 +19,7 @@ export function Cover({ book, sizes, priority }: Props) {
   }
   const c = bookColor(book.color);
   return (
-    <span className="cover cover-plain" style={{ background: c.bg, color: c.fg }} aria-hidden="true">
+    <span className="cover cover-plain" style={{ backgroundColor: c.bg, color: c.fg }} aria-hidden="true">
       <span className="cover-title">{book.title}</span>
       <span className="cover-author">Omar</span>
     </span>

@@ -29,7 +29,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         ))}
       </fieldset>
       <FormMessage state={state} />
-      <button className="button" disabled={busy}>{busy ? "Saving…" : "Save home page"}</button>
+      <button className="button" disabled={busy}>{busy ? "Saving…" : "Save changes"}</button>
     </form>
   );
 }

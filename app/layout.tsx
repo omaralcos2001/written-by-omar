@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import "@fontsource-variable/literata/opsz.css";
 import "@fontsource-variable/literata/opsz-italic.css";
 import "@fontsource-variable/familjen-grotesk";
@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Written by Omar", type: "website" },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#F3F5FC" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

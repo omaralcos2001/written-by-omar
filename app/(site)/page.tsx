@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Shelf } from "@/components/Shelf";
-import { imageUrl } from "@/lib/env";
-import { chapterName, chapterPath, formatDate, readingTime } from "@/lib/format";
-import { cleanHtml } from "@/lib/html";
+import { Hero } from "@/components/Hero";
+import { chapterName, chapterPath, formatDate, readingTime, totalWords } from "@/lib/format";
 import { getBooks, getSettings } from "@/lib/public-data";
 
 export const revalidate = 300;
@@ -23,13 +20,16 @@ export default async function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-words">
-          <h1>Written by Omar</h1>
-          <p>{settings.tagline}</p>
-        </div>
-        <Shelf books={books} />
-      </section>
+      <Hero
+        tagline={settings.tagline}
+        books={books.map((b) => ({
+          slug: b.slug,
+          title: b.title,
+          color: b.color,
+          words: totalWords(b.chapters),
+          chapters: b.chapters.length,
+        }))}
+      />
 
       {latest.length > 0 && (
         <section className="latest wrap">
@@ -50,24 +50,6 @@ export default async function Home() {
           <Link className="button" href="/library">Browse the library</Link>
         </section>
       )}
-
-      <section className="about" id="about">
-        <div className={settings.photo_path ? "wrap about-grid" : "wrap"}>
-          {settings.photo_path && (
-            <div className="about-photo">
-              <Image src={imageUrl(settings.photo_path)} alt="Omar" fill sizes="(max-width: 800px) 90vw, 360px" />
-            </div>
-          )}
-          <div>
-            <h2>About Omar</h2>
-            {settings.about_html ? (
-              <div className="prose" dangerouslySetInnerHTML={{ __html: cleanHtml(settings.about_html) }} />
-            ) : (
-              <p className="prose">Omar writes stories and publishes them here, chapter by chapter, for anyone to read.</p>
-            )}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

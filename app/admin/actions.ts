@@ -195,7 +195,7 @@ export async function deleteChapter(id: string) {
   redirect(`/admin/books/${data.book_id}`);
 }
 
-// ---------- Home page ----------
+// ---------- Home and About ----------
 export async function saveSettings(_: FormState, form: FormData): Promise<FormState> {
   const { db } = await requireAdmin();
   const links: { label: string; url: string }[] = [];
@@ -221,7 +221,7 @@ export async function saveSettings(_: FormState, form: FormData): Promise<FormSt
     .single();
   if (error) return { error: SAVE_FAILED };
   refreshSite();
-  return { ok: "Home page saved." };
+  return { ok: "Changes saved." };
 }
 
 export async function setPhoto(path: string | null) {

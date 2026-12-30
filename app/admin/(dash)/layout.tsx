@@ -19,7 +19,7 @@ export default async function DashLayout({ children }: { children: React.ReactNo
       <header className="admin-bar">
         <nav aria-label="Admin">
           <Link href="/admin">Books</Link>
-          <Link href="/admin/settings">Home page</Link>
+          <Link href="/admin/settings">Home and About</Link>
           <Link href="/admin/password">Password</Link>
         </nav>
         <div>

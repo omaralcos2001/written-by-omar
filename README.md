@@ -7,6 +7,7 @@ Next.js on Vercel, with Supabase for the database, images and admin login.
 | --- | --- |
 | `/` | Home page |
 | `/library` | All published books |
+| `/about` | About Omar |
 | `/book/book-title` | One book and its chapters |
 | `/read/book-title/chapter-1` | Reading page |
 | `/admin` | Sign-in and dashboard, for the administrator only |

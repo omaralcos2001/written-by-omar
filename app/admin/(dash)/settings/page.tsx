@@ -12,7 +12,7 @@ export default async function SettingsPage() {
   const settings = data as Settings;
   return (
     <>
-      <h1>Home page</h1>
+      <h1>Home and About</h1>
       <SettingsForm settings={settings} />
       <section>
         <h2>Your photo</h2>
@@ -21,7 +21,7 @@ export default async function SettingsPage() {
           folder="site"
           save={setPhoto}
           name="photo"
-          hint="Shown beside the About section. Optional."
+          hint="Shown on your About page. Optional."
         />
       </section>
     </>

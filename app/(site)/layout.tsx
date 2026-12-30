@@ -1,18 +1,16 @@
-import Link from "next/link";
+import { SiteHeader } from "@/components/SiteHeader";
 import { getSettings } from "@/lib/public-data";
+
+// Applies the visitor's chosen cover colour before the first paint.
+const savedCloth = `try{var c=localStorage.getItem("cloth");if(c)document.documentElement.dataset.cloth=c}catch(e){}`;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: savedCloth }} />
       <a className="skip" href="#main">Skip to content</a>
-      <header className="site-header">
-        <Link href="/" className="wordmark">Written by Omar</Link>
-        <nav aria-label="Main">
-          <Link href="/library">Library</Link>
-          <Link href="/#about">About</Link>
-        </nav>
-      </header>
+      <SiteHeader />
       <main id="main">{children}</main>
       <footer className="site-footer">
         <p>© {new Date().getFullYear()} Omar. All rights reserved.</p>

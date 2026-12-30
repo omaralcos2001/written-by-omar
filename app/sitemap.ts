@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: SITE_URL },
     { url: `${SITE_URL}/library` },
+    { url: `${SITE_URL}/about` },
     ...books.flatMap((b) => [
       { url: `${SITE_URL}/book/${b.slug}`, lastModified: b.updated_at },
       ...b.chapters.map((c) => ({

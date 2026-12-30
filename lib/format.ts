@@ -2,11 +2,11 @@ import type { ChapterSummary } from "./types";
 
 export const COLORS = {
   brick: { label: "Brick", bg: "#C2452D", fg: "#FFFFFF" },
-  marigold: { label: "Marigold", bg: "#F2B530", fg: "#16206B" },
+  marigold: { label: "Marigold", bg: "#F2B530", fg: "#14282A" },
   leaf: { label: "Leaf", bg: "#23704B", fg: "#FFFFFF" },
-  sky: { label: "Sky", bg: "#8DBDEB", fg: "#16206B" },
+  sky: { label: "Sky", bg: "#8DBDEB", fg: "#14282A" },
   plum: { label: "Plum", bg: "#6B2D5C", fg: "#FFFFFF" },
-  rose: { label: "Rose", bg: "#EBA3B6", fg: "#16206B" },
+  rose: { label: "Rose", bg: "#EBA3B6", fg: "#14282A" },
   slate: { label: "Slate", bg: "#4A566E", fg: "#FFFFFF" },
   ink: { label: "Ink", bg: "#1B2A9B", fg: "#FFFFFF" },
 } as const;
