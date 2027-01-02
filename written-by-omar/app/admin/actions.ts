@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/env";
 import { COLORS, slugify } from "@/lib/format";
+import { readResume, resumeProblem, type Resume } from "@/lib/resume";
 import { cleanHtml, countWords } from "@/lib/html";
 import { requireAdmin, serverClient } from "@/lib/supabase-server";
 
@@ -253,4 +254,17 @@ export async function openComments(open: boolean) {
   const { error } = await db.from("settings").update({ comments_open: open }).eq("id", 1);
   if (error) throw new Error(SAVE_FAILED);
   revalidatePath("/admin/comments");
+}
+
+// ---------- Resume ----------
+export async function saveResume(input: Resume, published: boolean): Promise<FormState> {
+  const { db } = await requireAdmin();
+  const problem = resumeProblem(input);
+  if (problem) return { error: problem };
+  const content = readResume(input);
+  if (published && !content.name) return { error: "Add your name before showing the resume." };
+  const { error } = await db.from("resume").update({ content, published }).eq("id", 1).select("id").single();
+  if (error) return { error: SAVE_FAILED };
+  refreshSite();
+  return { ok: published ? "Saved. Your resume is live." : "Saved. Only you can see it." };
 }

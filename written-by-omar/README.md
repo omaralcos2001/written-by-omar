@@ -10,6 +10,7 @@ Next.js on Vercel, with Supabase for the database, images and admin login.
 | `/about` | About Omar |
 | `/book/book-title` | One book and its chapters |
 | `/read/book-title/chapter-1` | Reading page |
+| `/resume` | Resume, linked quietly from the copyright line once switched on |
 | `/admin` | Sign-in and dashboard, for the administrator only |
 
 ## Put it online
@@ -23,6 +24,7 @@ Do the steps in this order. You need free accounts on GitHub, Supabase and Verce
 2. Open **SQL Editor**, paste all of `supabase/schema.sql`, and run it. This creates the tables,
    the access rules and the image storage.
 3. In a new query, paste all of `supabase/comments.sql` and run it. This adds readers' comments.
+   Then do the same with `supabase/resume.sql`, which adds the resume page.
 4. Open **Authentication > Users > Add user > Create new user**. Enter your email and a long,
    unique password, and tick **Auto Confirm User**.
 5. Back in **SQL Editor**, paste `supabase/make-admin.sql`, replace `you@example.com` with your

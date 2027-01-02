@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL, isConfigured } from "./env";
+import { readResume, type Resume } from "./resume";
 import type { Book, Chapter, Settings } from "./types";
 
 // Visitors' view of the database. It has no login, so the database rules only
@@ -78,4 +79,14 @@ export const getChapter = cache(async (bookId: string, number: number): Promise<
     .maybeSingle();
   if (error) return fail(null, error.message);
   return data as Chapter | null;
+});
+
+/** The resume, or null while it is switched off (the database then returns nothing). */
+export const getResume = cache(async (): Promise<Resume | null> => {
+  if (!db) return fail(null, NOT_CONFIGURED);
+  const { data, error } = await db.from("resume").select("content").maybeSingle();
+  // The table is optional: without it the site works as before, with no resume.
+  if (error?.code === "PGRST205" || error?.code === "42P01") return null;
+  if (error) return fail(null, error.message);
+  return data ? readResume(data.content) : null;
 });

@@ -21,6 +21,7 @@ export default async function DashLayout({ children }: { children: React.ReactNo
           <Link href="/admin">Books</Link>
           <Link href="/admin/comments">Comments</Link>
           <Link href="/admin/settings">Home and About</Link>
+          <Link href="/admin/resume">Resume</Link>
           <Link href="/admin/password">Password</Link>
         </nav>
         <div>
