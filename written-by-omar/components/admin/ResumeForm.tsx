@@ -113,7 +113,7 @@ export function ResumeForm({ initial, published }: { initial: Resume; published:
     setBusy(false);
   }
 
-  const text = (key: "name" | "headline" | "location" | "email" | "phone", label: string, hint?: string) => (
+  const text = (key: "name" | "headline" | "address" | "phone" | "email" | "facebook", label: string, hint?: string) => (
     <label>
       {label}
       <input value={resume[key]} onChange={(e) => change({ [key]: e.target.value })} />
@@ -145,9 +145,6 @@ export function ResumeForm({ initial, published }: { initial: Resume; published:
         <div className="resume-item">
           {text("name", "Name")}
           {text("headline", "What you do", "Use the title of the job you want.")}
-          {text("location", "Location")}
-          {text("email", "Email", "Anyone with the link can see this.")}
-          {text("phone", "Phone (optional)")}
           <label>
             Profile
             <textarea rows={5} value={resume.summary} onChange={(e) => change({ summary: e.target.value })} />
@@ -155,8 +152,18 @@ export function ResumeForm({ initial, published }: { initial: Resume; published:
           </label>
         </div>
       </section>
-      <List title="Links" add="Add a link" empty={{ label: "", url: "" }} items={resume.links}
-        fields={[{ key: "label", label: "Name" }, { key: "url", label: "Address" }]} onChange={(links) => change({ links })} />
+      <section>
+        <h2>Contact</h2>
+        <div className="resume-item">
+          <p className="muted">Anyone who opens your resume can see these. Anything you leave empty stays off the page.</p>
+          {text("address", "Address", "City and province are enough for most employers. A full street address is public once saved.")}
+          {text("phone", "Phone number")}
+          {text("email", "Email")}
+          {text("facebook", "Facebook", "Paste your profile address or type your username.")}
+        </div>
+      </section>
+      <List title="Other links" add="Add a link" empty={{ label: "", url: "" }} items={resume.links}
+        fields={[{ key: "label", label: "Name" }, { key: "url", label: "Web address" }]} onChange={(links) => change({ links })} />
       <List<Entry> title="Experience" add="Add a job" empty={emptyEntry} fields={JOB} items={resume.experience}
         onChange={(experience) => change({ experience })} />
       <List<Entry> title="Selected work" add="Add a project" empty={emptyEntry} fields={WORK} items={resume.work}

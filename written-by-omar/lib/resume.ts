@@ -6,9 +6,10 @@ export type Link = { label: string; url: string };
 export type Resume = {
   name: string;
   headline: string;
-  location: string;
-  email: string;
+  address: string;
   phone: string;
+  email: string;
+  facebook: string;
   summary: string;
   links: Link[];
   work: Entry[];
@@ -20,6 +21,14 @@ export type Resume = {
 export const emptyEntry: Entry = { title: "", place: "", dates: "", text: "", tools: "", url: "" };
 
 const isWeb = (url: string) => /^https?:\/\/[^\s.]+\.\S+$/i.test(url);
+
+/** Accepts "omar.alcos", "@omar.alcos" or a full Facebook address. Null if it is neither. */
+export function facebookUrl(value: string): string | null {
+  const v = value.trim().replace(/^@/, "");
+  if (/^[\w.-]+$/.test(v) && !/\.com$/i.test(v)) return `https://www.facebook.com/${v}`;
+  const match = /^(?:https?:\/\/)?(?:[\w-]+\.)?(?:facebook|fb)\.com\/([^\s<>"]+)$/i.exec(v);
+  return match ? `https://www.facebook.com/${match[1].replace(/\/$/, "")}` : null;
+}
 
 /** Turns whatever is stored or submitted into a complete, safe resume. */
 export function readResume(raw: unknown): Resume {
@@ -47,9 +56,10 @@ export function readResume(raw: unknown): Resume {
   return {
     name: str(o.name, 100),
     headline: str(o.headline, 140),
-    location: str(o.location, 100),
-    email: str(o.email, 200),
+    address: str(o.address, 200),
     phone: str(o.phone, 40),
+    email: str(o.email, 200),
+    facebook: str(o.facebook, 300),
     summary: str(o.summary, 2000),
     links: list<Link>(
       o.links,
@@ -68,8 +78,11 @@ export function readResume(raw: unknown): Resume {
 }
 
 /** Problems worth stopping a save for, in the order they appear on the form. */
-export function resumeProblem(raw: { links?: Link[]; work?: Entry[]; email?: string }): string | null {
+export function resumeProblem(raw: { links?: Link[]; work?: Entry[]; email?: string; facebook?: string }): string | null {
   if (raw.email?.trim() && !/^\S+@\S+\.\S+$/.test(raw.email.trim())) return "That email address doesn't look right.";
+  if (raw.facebook?.trim() && !facebookUrl(raw.facebook)) {
+    return "For Facebook, paste your profile address or type your username.";
+  }
   for (const l of raw.links ?? []) {
     if ((l.label.trim() || l.url.trim()) && (!l.label.trim() || !isWeb(l.url.trim()))) {
       return "Each link needs a name and a full address starting with https://";
